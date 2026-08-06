@@ -14,7 +14,7 @@ from .mlsim import MLSim
 from .simple_hvac import SimpleHvac
 from .util import kw_to_array
 
-_FRONT_BENCH = (
+_FRONT_BENCH = (  # front-bench temperature sensors: driver/1,2,3 and passenger/1,2,3
     "t_drvr1", "t_drvr2", "t_drvr3",
     "t_psgr1", "t_psgr2", "t_psgr3",
     "m_drvr1", "m_drvr2", "m_drvr3",

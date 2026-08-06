@@ -5,21 +5,23 @@ DOMUS Holistic Comfort Model
 @author J Brusey
 """
 
-import pickle
+import importlib.resources
 
 import numpy as np
-import pkg_resources
 
 from .json import lda_from_json_file
 
 
 def load_hcm_model():
-    """load pickle files needed for LDA"""
+    """load pickle files needed for LDA
+
+    importlib.resources.files(__package__).joinpath(...) approach
+    """
     sc1, lda1 = lda_from_json_file(
-        pkg_resources.resource_filename(__name__, "model/lda.json")
+        str(importlib.resources.files('domus_mlsim').joinpath('model/lda.json'))
     )
     sc2, lda2 = lda_from_json_file(
-        pkg_resources.resource_filename(__name__, "model/lda_red.json")
+        str(importlib.resources.files('domus_mlsim').joinpath('model/lda_red.json'))
     )
     return (lda1, sc1, lda2, sc2)
 

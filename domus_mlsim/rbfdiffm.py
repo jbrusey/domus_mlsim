@@ -9,8 +9,6 @@ Revised version of base MISO style regressor that supports MIMO (multiple column
 
 """
 
-import sys
-
 import numpy as np
 from scipy.special import factorial
 from sklearn.base import BaseEstimator, RegressorMixin

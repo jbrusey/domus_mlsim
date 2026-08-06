@@ -15,10 +15,10 @@ Revised to use a singleton approach
 """
 
 import pandas as pd
-import pkg_resources
+import importlib.resources
 
 scenarios = pd.read_csv(
-    pkg_resources.resource_filename(__name__, "model/scenarios.csv")
+    str(importlib.resources.files(__package__).joinpath('model/scenarios.csv'))
 )
 
 
